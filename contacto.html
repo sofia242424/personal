@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto Académico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="navbar-container"></div>
+
+    <section class="py-5 mt-5">
+        <div class="container">
+            <h2 class="section-title text-center">👤 Contacto Académico 👤</h2>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card card-custom mb-4">
+                        <div class="card-body p-4 text-center">
+                            <i class="bi bi-envelope-fill display-4 text-primary mb-3"></i>
+                            <h4>📧 Correo Electrónico Institucional 📧</h4>
+                            <p class="fs-5">a2233040298@alumnos.uat.edu.mx</p>
+                            <a href="mailto:a2233040298@alumnos.uat.edu.mx" class="btn btn-primary-custom">
+                                <i class="bi bi-send me-2"></i>Enviar Correo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                    <div class="card card-custom h-100">
+                        <div class="card-body p-4 text-center">
+                            <i class="bi bi-building display-4 text-primary mb-3"></i>
+                            <h4>🏫 Institución Educativa 🏫</h4>
+                            <p>Universidad Autónoma de Tamaulipas</p>
+                            <p class="text-muted">Facultad de Comercio y Administración</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card card-custom h-100">
+                        <div class="card-body p-4 text-center">
+                            <i class="bi bi-clock display-4 text-primary mb-3"></i>
+                            <h4>⏰ Horario de Contacto ⏰</h4>
+                            <p>Lunes a Viernes</p>
+                            <p class="text-muted">9:00 AM - 6:00 PM</p>
+                            <p>Respondo correos en un plazo máximo de 24 horas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-8">
+                    <div class="card card-custom">
+                        <div class="card-body p-4 text-center">
+                            <h4 class="mb-3">🌐 Sígueme en Redes Sociales 🌐</h4>
+                            <div class="social-icons mt-4">
+                                <a href="#" class="btn btn-outline-primary btn-lg mx-2">
+                                    <i class="bi bi-linkedin"></i> Tiktok
+                                </a>
+                                <a href="#" class="btn btn-outline-dark btn-lg mx-2">
+                                    <i class="bi bi-github"></i> GitHub
+                                </a>
+                                <a href="#" class="btn btn-outline-info btn-lg mx-2">
+                                    <i class="bi bi-twitter"></i> X
+                                </a>
+                                <a href="#" class="btn btn-outline-danger btn-lg mx-2">
+                                    <i class="bi bi-instagram"></i> Instagram
+                                </a>
+                            </div>
+                            <p class="mt-4 text-muted">Conéctate conmigo para temas académicos y profesionales</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p>&copy; 2023 Ana Sofía Ovalle Gámez. Todos los derechos reservados.</p>
+            <p class="mb-0">Universidad Autónoma de Tamaulipas</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+   
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+                
+                const currentPage = window.location.pathname.split('/').pop();
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === currentPage) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+    </script>
+</body>
+</html>

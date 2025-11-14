@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Página Personal</title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    
+    <div id="navbar-container"></div>
+
+    
+    <section class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <img src="yo.jpg" alt="Ana Sofía Ovalle Gámez" class="profile-img rounded-circle mb-4">
+                    <h1 class="display-4 fw-bold mb-3">ANA SOFÍA OVALLE GÁMEZ</h1>
+                    <p class="lead">Estudiante universitaria apasionada por el aprendizaje y el desarrollo personal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card card-custom">
+                        <div class="card-body p-4">
+                            <h2 class="section-title">¡Bienvenido a mi espacio personal!</h2>
+                            <p class="fs-5">
+                                Aquí podrás conocer más sobre mi <strong>trayectoria académica</strong>, mis 
+                                <strong>actividades extracurriculares</strong>, las <strong>habilidades</strong> 
+                                que he desarrollado y cómo puedes <strong>contactarme</strong> para temas académicos.
+                            </p>
+                            <div class="row mt-4">
+                                <div class="col-md-6 mb-3">
+                                    <a href="trayectoria.html" class="btn btn-primary-custom w-100">
+                                        <i class="bi bi-book me-2"></i>Ver Trayectoria
+                                    </a>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <a href="contacto.html" class="btn btn-primary-custom w-100">
+                                        <i class="bi bi-envelope me-2"></i>Contactarme
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="text-center">
+        <div class="container">
+            <p>&copy; 2023 Ana Sofía Ovalle Gámez. Todos los derechos reservados.</p>
+            <p class="mb-0">Universidad Autónoma de Tamaulipas</p>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+
+    <script>
+        
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+                
+                
+                const currentPage = window.location.pathname.split('/').pop();
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === currentPage) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+    </script>
+</body>
+</html>
